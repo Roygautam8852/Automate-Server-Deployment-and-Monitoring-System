@@ -1,0 +1,142 @@
+
+- name: Configure Nagios Core Monitoring on Controller Server
+  hosts: controller
+  become: yes
+  vars:
+    nagios_user: nagiosadmin
+    nagios_password: "{{ nagios_admin_pass | default('devopsadmin') }}"
+    webserver_ip: "{{ hostvars['web_node']['private_ip'] | default(hostvars['web_node']['ansible_host']) }}"
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    # -------------------------------------------------------------
+    # 0. Configure Swap Memory on Controller (Prevents Swap CRITICAL)
+    # -------------------------------------------------------------
+    - name: Create 1GB Swap file if not present
+      shell: |
+        fallocate -l 1G /swapfile
+        chmod 600 /swapfile
+        mkswap /swapfile
+        swapon /swapfile
+      args:
+        creates: /swapfile
+
+    - name: Ensure swapfile entry exists in /etc/fstab for persistence
+      lineinfile:
+        path: /etc/fstab
+        line: '/swapfile none swap sw 0 0'
+        state: present
+
+    # -------------------------------------------------------------
+    # 1. Install Nagios Core, Apache & Plugins
+    # -------------------------------------------------------------
+    - name: Install Nagios4 Core, Apache2, and NRPE check plugin
+      apt:
+        name:
+          - nagios4
+          - nagios4-cgi
+          - nagios4-common
+          - nagios-plugins
+          - nagios-plugins-basic
+          - nagios-plugins-standard
+          - nagios-nrpe-plugin
+          - apache2
+          - apache2-utils
+          - curl
+        state: present
+
+    - name: Enable Apache modules required by Nagios
+      apache2_module:
+        name: "{{ item }}"
+        state: present
+      loop:
+        - cgi
+        - rewrite
+      notify: Restart Apache
+
+    # -------------------------------------------------------------
+    # 2. Configure Nagios Web Authentication
+    # -------------------------------------------------------------
+    - name: Set Nagios Web UI admin password for nagiosadmin
+      shell: "htpasswd -b -c /etc/nagios4/htpasswd.users {{ nagios_user }} {{ nagios_password }}"
+      args:
+        creates: /etc/nagios4/htpasswd.users
+
+    - name: Deploy Apache Nagios CGI configuration
+      template:
+        src: "../templates/nagios4-cgi.conf.j2"
+        dest: /etc/apache2/conf-available/nagios4-cgi.conf
+      notify: Restart Apache
+
+    - name: Enable nagios4-cgi Apache configuration
+      command: a2enconf nagios4-cgi
+      changed_when: false
+      notify: Restart Apache
+
+    - name: Enable authentication in nagios cgi.cfg
+      lineinfile:
+        path: /etc/nagios4/cgi.cfg
+        regexp: '^use_authentication='
+        line: 'use_authentication=1'
+
+    # -------------------------------------------------------------
+    # 3. Ensure no duplicate check_nrpe command (provided by nagios-nrpe-plugin)
+    # -------------------------------------------------------------
+    - name: Remove redundant check_nrpe.cfg to prevent duplicate command definitions
+      file:
+        path: /etc/nagios4/conf.d/check_nrpe.cfg
+        state: absent
+
+    # -------------------------------------------------------------
+    # 4. Deploy Web Server Monitoring Configuration
+    # -------------------------------------------------------------
+    - name: Deploy webserver monitoring configuration from template
+      template:
+        src: "../templates/nagios_webserver.cfg.j2"
+        dest: /etc/nagios4/conf.d/webserver.cfg
+        owner: nagios
+        group: nagios
+        mode: '0644'
+      notify: Restart Nagios
+
+    # -------------------------------------------------------------
+    # 5. Verify Nagios Configuration and Start Services
+    # -------------------------------------------------------------
+    - name: Verify Nagios configuration integrity
+      command: nagios4 -v /etc/nagios4/nagios.cfg
+      register: nagios_verify
+      failed_when: nagios_verify.rc != 0
+      changed_when: false
+
+    - name: Ensure Apache2 and Nagios4 services are running and enabled
+      service:
+        name: "{{ item }}"
+        state: started
+        enabled: yes
+      loop:
+        - apache2
+        - nagios4
+
+    - name: Display Nagios Setup Summary
+      debug:
+        msg:
+          - "Nagios Core setup completed successfully!"
+          - "Web Interface: http://{{ ansible_host }}/nagios4/"
+          - "Username: {{ nagios_user }}"
+          - "Password: {{ nagios_password }}"
+          - "Monitoring target: {{ webserver_ip }} (HTTP, SSH, CPU, Disk, Memory)"
+
+  handlers:
+    - name: Restart Apache
+      service:
+        name: apache2
+        state: restarted
+
+    - name: Restart Nagios
+      service:
+        name: nagios4
+        state: restarted

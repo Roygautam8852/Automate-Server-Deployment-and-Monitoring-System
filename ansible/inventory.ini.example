@@ -1,0 +1,14 @@
+# Example Inventory file (Terraform automatically generates inventory.ini on `terraform apply`)
+
+[controller]
+controller_node ansible_host=54.210.100.12 ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/id_rsa private_ip=10.0.1.10
+
+[webservers]
+web_node ansible_host=34.220.80.45 ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/id_rsa private_ip=10.0.1.20
+
+[all:vars]
+ansible_python_interpreter=/usr/bin/python3
+ansible_ssh_common_args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null'
+controller_ip=10.0.1.10
+webserver_ip=10.0.1.20
+webserver_public_ip=34.220.80.45

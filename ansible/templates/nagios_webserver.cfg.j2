@@ -1,0 +1,69 @@
+# Nagios Host & Service Definitions for Web Server
+# Managed by Ansible for Gautam Kumar - INT333 Project
+
+define host {
+    use                     linux-server
+    host_name               webserver
+    alias                   Nginx Web Server (Deployed via Ansible)
+    address                 {{ webserver_ip }}
+    max_check_attempts      5
+    check_period            24x7
+    notification_interval   30
+    notification_period     24x7
+}
+
+# 1. PING Check (Host reachability)
+define service {
+    use                     generic-service
+    host_name               webserver
+    service_description     PING Status
+    check_command           check_ping!100.0,20%!500.0,60%
+}
+
+# 2. SSH Service Check (Port 22)
+define service {
+    use                     generic-service
+    host_name               webserver
+    service_description     SSH Port 22 Service
+    check_command           check_ssh
+}
+
+# 3. HTTP Service Check (Port 80 - Nginx Website)
+define service {
+    use                     generic-service
+    host_name               webserver
+    service_description     HTTP Port 80 Nginx Website
+    check_command           check_http
+}
+
+# 4. NRPE CPU Load Average Check
+define service {
+    use                     generic-service
+    host_name               webserver
+    service_description     CPU Load via NRPE
+    check_command           check_nrpe!check_load
+}
+
+# 5. NRPE Root Disk Free Space Check
+define service {
+    use                     generic-service
+    host_name               webserver
+    service_description     Disk Storage Usage via NRPE
+    check_command           check_nrpe!check_disk
+}
+
+# 6. NRPE RAM Memory Usage Check
+define service {
+    use                     generic-service
+    host_name               webserver
+    service_description     RAM Memory Usage via NRPE
+    check_command           check_nrpe!check_mem
+}
+
+# 7. NRPE Nginx Process Status Check
+define service {
+    use                     generic-service
+    host_name               webserver
+    service_description     Nginx Process Daemon via NRPE
+    check_command           check_nrpe!check_nginx
+}

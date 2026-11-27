@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEXORA &bull; Modern Fashion & Luxury Goods</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" type="image/png" href="images/card-image1.jpg">
+    <!-- Google Fonts: Inter & Plus Jakarta Sans for Modern SaaS feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=7.0">
+</head>
+<body>
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container flex justify-between">
+            <div class="announcement-text flex">
+                <span class="pulse-badge">PROMO</span>
+                <span>Get <strong>30% OFF</strong> on all Summer Collections! Use code: <mark>FLEX30</mark></span>
+            </div>
+            <div class="cloud-status-pill">
+                <span class="status-dot"></span> AWS EC2 Cloud Live &bull; Nagios Monitored
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Header -->
+    <header id="header">
+        <nav class="navbar flex container">
+            <a href="#home" class="logo">
+                FLEX<span>ORA.</span>
+            </a>
+            
+            <ul class="navlist flex" id="navlist">
+                <li><a href="#home" class="link link-active">Home</a></li>
+                <li><a href="#shop" class="link">Shop</a></li>
+                <li><a href="#categories" class="link">Categories</a></li>
+                <li><a href="#sale" class="link">Sale</a></li>
+                <li><a href="#blog" class="link">Journal</a></li>
+                <li><a href="#newsletter" class="link">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions flex">
+                <button class="icon-btn" id="search-toggle" title="Search Catalog">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="icon-btn" id="wishlist-toggle" title="Saved Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="wishlist-badge">0</span>
+                </button>
+                <button class="icon-btn cart-icon-btn" id="cart-toggle" title="Shopping Cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge" id="cart-badge">0</span>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Dropdown Live Search Drawer (Hidden by default) -->
+        <div class="search-drawer" id="search-drawer">
+            <div class="container flex">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search sneakers, coats, handbags, accessories..." autocomplete="off">
+                <button class="search-clear" id="search-clear" title="Close Search"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="home">
+        <!-- Modern Hero Section with Full Model Showcase -->
+        <section class="hero">
+            <div class="container hero-container flex">
+                <div class="hero-card">
+                    <div class="hero-pill-badge flex">
+                        <i class="fa-solid fa-sparkles"></i> 2026 READY-TO-WEAR COLLECTION
+                    </div>
+                    <h1>Effortless Style,<br>Elevated Daily.</h1>
+                    <p class="hero-desc">Experience contemporary luxury designed with timeless craftsmanship. Big season sale of this week up to <strong>30% OFF</strong> on all curated silhouettes, designer bags, and footwear.</p>
+                    <div class="hero-cta-group flex">
+                        <a href="#shop" class="btn btn-primary"><i class="fa-solid fa-bag-shopping"></i> Explore Shop</a>
+                        <a href="#categories" class="btn btn-secondary"><i class="fa-solid fa-compass"></i> Browse Categories</a>
+                    </div>
+                    <div class="hero-social-proof flex">
+                        <div class="proof-avatars flex">
+                            <span class="avatar">🌟</span>
+                            <span class="avatar">💎</span>
+                            <span class="avatar">✨</span>
+                        </div>
+                        <div class="proof-text">
+                            <strong>4.9 / 5.0 Rating</strong> &bull; Over 12,000+ Happy Fashionistas
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="section categories-section" id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">CURATED DEPARTMENTS</span>
+                    <h2>Shop by Category</h2>
+                    <p class="section-subtitle">Tailored collections engineered for every wardrobe</p>
+                </div>
+                <div class="category-grid">
+                    <div class="category-card" data-filter="men">
+                        <img src="images/for men.jpg" alt="Men's Collection">
+                        <button class="cat-pill-btn">For Men's <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <div class="category-card" data-filter="kids">
+                        <img src="images/for kids.jpg" alt="Kids Collection">
+                        <button class="cat-pill-btn">For Kids <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <div class="category-card" data-filter="accessories">
+                        <img src="images/for accessories.jpg" alt="Accessories">
+                        <button class="cat-pill-btn">Accessories <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <div class="category-card" data-filter="women">
+                        <img src="images/for women.jpg" alt="Women's Collection">
+                        <button class="cat-pill-btn">For Women's <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Product Catalog with Filter Tabs -->
+        <section class="section products-section" id="shop">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">FRESH OFF THE RUNWAY</span>
+                    <h2>Featured Catalog</h2>
+                    <p class="section-subtitle">Select a category below to filter products instantly</p>
+                </div>
+
+                <!-- Modern SaaS Segmented Filter Control -->
+                <div class="filter-bar flex justify-center">
+                    <div class="segmented-control flex">
+                        <button class="tab-btn active" data-category="all">All Items <span class="tab-count">(12)</span></button>
+                        <button class="tab-btn" data-category="men">Men's <span class="tab-count">(7)</span></button>
+                        <button class="tab-btn" data-category="women">Women's <span class="tab-count">(4)</span></button>
+                        <button class="tab-btn" data-category="kids">Kids <span class="tab-count">(3)</span></button>
+                        <button class="tab-btn" data-category="accessories">Accessories <span class="tab-count">(7)</span></button>
+                        <button class="tab-btn" data-category="sale">On Sale 🔥 <span class="tab-count">(6)</span></button>
+                    </div>
+                </div>
+
+                <!-- Active Filter Feedback indicator -->
+                <div id="filter-feedback" class="filter-feedback" style="display: none;">
+                    Showing items for: <strong id="filter-feedback-text">All Items</strong> &bull; <a href="#" id="reset-filter-btn">Reset Filter</a>
+                </div>
+
+                <!-- Unified Product Grid (12 Products) -->
+                <div class="products-grid" id="products-grid">
+                    <!-- Product 1 (Men / Footwear / Sale) -->
+                    <div class="product-card" data-id="1" data-category="men footwear sale" data-title="AeroGlide Athletic Running Shoes" data-price="89.00" data-orig-price="129.00" data-img="images/card-image1.jpg">
+                        <div class="card-img-wrap">
+                            <img src="images/card-image1.jpg" alt="AeroGlide Athletic Running Shoes">
+                            <span class="card-tag tag-sale">SALE -31%</span>
+                            <button class="wishlist-btn" title="Save to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                            <button class="quick-view-btn"><i class="fa-solid fa-eye"></i> Quick View</button>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-category">Men's Footwear</span>
+                            <h3 class="card-title">AeroGlide Athletic Running Shoes</h3>
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> <span>(4.9)</span></div>
+                            <div class="card-footer-flex flex justify-between">
+                                <div class="price-box">
+                                    <del>$129.00</del>
+                                    <span class="price-val">$89.00</span>
+                                </div>
+                                <button class="add-to-cart-btn" title="Add to Bag"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 (Women / Handbags / Accessories / Sale) -->
+                    <div class="product-card" data-id="2" data-category="women accessories sale" data-title="Saffiano Leather Shopper Tote" data-price="115.00" data-orig-price="160.00" data-img="images/card-image2.jpg">
+                        <div class="card-img-wrap">
+                            <img src="images/card-image2.jpg" alt="Saffiano Leather Shopper Tote">
+                            <span class="card-tag tag-sale">SALE -28%</span>
+                            <button class="wishlist-btn" title="Save to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                            <button class="quick-view-btn"><i class="fa-solid fa-eye"></i> Quick View</button>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-category">Women's Handbags</span>
+                            <h3 class="card-title">Saffiano Leather Shopper Tote</h3>
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> <span>(5.0)</span></div>
+                            <div class="card-footer-flex flex justify-between">
+                                <div class="price-box">
+                                    <del>$160.00</del>
+                                    <span class="price-val">$115.00</span>
+                                </div>
+                                <button class="add-to-cart-btn" title="Add to Bag"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 (Kids / Winterwear / Sale) -->
+                    <div class="product-card" data-id="3" data-category="kids sale" data-title="Junior Classic Hooded Duffle Coat" data-price="75.00" data-orig-price="110.00" data-img="images/card-image3.jpg">
+                        <div class="card-img-wrap">
+                            <img src="images/card-image3.jpg" alt="Junior Classic Hooded Duffle Coat">
+                            <span class="card-tag tag-new">KIDS POPULAR</span>
+                            <button class="wishlist-btn" title="Save to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                            <button class="quick-view-btn"><i class="fa-solid fa-eye"></i> Quick View</button>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-category">Kids Winterwear</span>
+                            <h3 class="card-title">Junior Classic Hooded Duffle Coat</h3>
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i> <span>(4.8)</span></div>
+                            <div class="card-footer-flex flex justify-between">
+                                <div class="price-box">
+                                    <del>$110.00</del>
+                                    <span class="price-val">$75.00</span>
+                                </div>
+                                <button class="add-to-cart-btn" title="Add to Bag"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 (Men / Outerwear) -->
+                    <div class="product-card" data-id="4" data-category="men" data-title="Executive Wool-Blend Overcoat" data-price="185.00" data-img="images/card-image4.jpg">
+                        <div class="card-img-wrap">
+                            <img src="images/card-image4.jpg" alt="Executive Wool-Blend Overcoat">
+                            <span class="card-tag tag-hot">PREMIUM</span>
+                            <button class="wishlist-btn" title="Save to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                            <button class="quick-view-btn"><i class="fa-solid fa-eye"></i> Quick View</button>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-category">Men's Outerwear</span>
+                            <h3 class="card-title">Executive Wool-Blend Overcoat</h3>
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> <span>(4.9)</span></div>
+                            <div class="card-footer-flex flex justify-between">
+                                <div class="price-box">
+                                    <span class="price-val">$185.00</span>
+                                </div>
+                                <button class="add-to-cart-btn" title="Add to Bag"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 5 (Bags / Accessories / Men / Kids) -->
+                    <div class="product-card" data-id="5" data-category="accessories men kids" data-title="Tactical Camo Streetpack" data-price="65.00" data-img="images/card-image5.jpg">
+                        <div class="card-img-wrap">
+                            <img src="images/card-image5.jpg" alt="Tactical Camo Streetpack">
+                            <span class="card-tag tag-new">BESTSELLER</span>
+                            <button class="wishlist-btn" title="Save to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                            <button class="quick-view-btn"><i class="fa-solid fa-eye"></i> Quick View</button>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-category">Bags & Backpacks</span>
+                            <h3 class="card-title">Tactical Camo Streetpack</h3>
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> <span>(4.9)</span></div>
+                            <div class="card-footer-flex flex justify-between">
+                                <div class="price-box">
+                                    <span class="price-val">$65.00</span>
+                                </div>
+                                <button class="add-to-cart-btn" title="Add to Bag"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 6 (Accessories / Umbrella) -->
+                    <div class="product-card" data-id="6" data-category="accessories men women" data-title="Windproof Classic Curved Umbrella" data-price="35.00" data-img="images/card-image6.jpg">
+                        <div class="card-img-wrap">
+                            <img src="images/card-image6.jpg" alt="Windproof Classic Curved Umbrella">
+                            <span class="card-tag tag-new">ESSENTIAL</span>
+                            <button class="wishlist-btn" title="Save to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                            <button class="quick-view-btn"><i class="fa-solid fa-eye"></i> Quick View</button>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-category">Weatherproof Gear</span>
+                            <h3 class="card-title">Windproof Classic Curved Umbrella</h3>
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i> <span>(4.7)</span></div>
+                            <div class="card-footer-flex flex justify-between">
+                                <div class="price-box">
+                                    <span class="price-val">$35.00</span>
+                                </div>
+                                <button class="add-to-cart-btn" title="Add to Bag"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 7 (Accessories / Men / Kids Jewelry) -->
+                    <div class="product-card" data-id="7" data-category="accessories men kids" data-title="Braided Genuine Leather Bracelet" data-price="28.00" data-img="images/card-image7.jpg">
+                        <div class="card-img-wrap">
+                            <img src="images/card-image7.jpg" alt="Braided Genuine Leather Bracelet">
+                            <span class="card-tag tag-new">HANDCRAFTED</span>
+                            <button class="wishlist-btn" title="Save to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                            <button class="quick-view-btn"><i class="fa-solid fa-eye"></i> Quick View</button>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-category">Men's & Teens Jewelry</span>
+                            <h3 class="card-title">Braided Genuine Leather Bracelet</h3>
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> <span>(5.0)</span></div>
+                            <div class="card-footer-flex flex justify-between">
+                                <div class="price-box">
+                                    <span class="price-val">$28.00</span>
+                                </div>
+                                <button class="add-to-cart-btn" title="Add to Bag"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 8 (Accessories / Men / Formal / Sale) -->
+                    <div class="product-card" data-id="8" data-category="accessories men sale" data-title="Classic Adjustable Elastic Suspenders" data-price="25.00" data-orig-price="38.00" data-img="images/card-image8.jpg">
+                        <div class="card-img-wrap">
+                            <img src="images/card-image8.jpg" alt="Classic Adjustable Elastic Suspenders">
+                            <span class="card-tag tag-sale">SALE -34%</span>
+                            <button class="wishlist-btn" title="Save to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                            <button class="quick-view-btn"><i class="fa-solid fa-eye"></i> Quick View</button>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-category">Formal Accessories</span>
+                            <h3 class="card-title">Classic Adjustable Elastic Suspenders</h3>
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i> <span>(4.8)</span></div>
+                            <div class="card-footer-flex flex justify-between">
+                                <div class="price-box">
+                                    <del>$38.00</del>
+                                    <span class="price-val">$25.00</span>
+                                </div>
+                                <button class="add-to-cart-btn" title="Add to Bag"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 9 (Women / Footwear / Sale) -->
+                    <div class="product-card" data-id="9" data-category="women footwear sale" data-title="Houndstooth Metallic-Toe Ankle Boots" data-price="95.00" data-orig-price="140.00" data-img="images/card-image9.jpg">
+                        <div class="card-img-wrap">
+                            <img src="images/card-image9.jpg" alt="Houndstooth Metallic-Toe Ankle Boots">
+                            <span class="card-tag tag-sale">SALE -32%</span>
+                            <button class="wishlist-btn" title="Save to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                            <button class="quick-view-btn"><i class="fa-solid fa-eye"></i> Quick View</button>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-category">Women's Footwear</span>
+                            <h3 class="card-title">Houndstooth Metallic-Toe Ankle Boots</h3>
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i> <span>(4.8)</span></div>
+                            <div class="card-footer-flex flex justify-between">
+                                <div class="price-box">
+                                    <del>$140.00</del>
+                                    <span class="price-val">$95.00</span>
+                                </div>
+                                <button class="add-to-cart-btn" title="Add to Bag"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 10 (Women / Accessories / Handbags) -->
+                    <div class="product-card" data-id="10" data-category="women accessories" data-title="Two-Tone Felt & Leather Satchel" data-price="85.00" data-img="images/card-image10.jpg">
+                        <div class="card-img-wrap">
+                            <img src="images/card-image10.jpg" alt="Two-Tone Felt & Leather Satchel">
+                            <span class="card-tag tag-new">NEW ARRIVAL</span>
+                            <button class="wishlist-btn" title="Save to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                            <button class="quick-view-btn"><i class="fa-solid fa-eye"></i> Quick View</button>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-category">Women's Handbags</span>
+                            <h3 class="card-title">Two-Tone Felt & Leather Satchel</h3>
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> <span>(4.9)</span></div>
+                            <div class="card-footer-flex flex justify-between">
+                                <div class="price-box">
+                                    <span class="price-val">$85.00</span>
+                                </div>
+                                <button class="add-to-cart-btn" title="Add to Bag"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 11 (Accessories / Men / Backpacks) -->
+                    <div class="product-card" data-id="11" data-category="accessories men" data-title="Rolltop Waterproof Commuter Backpack" data-price="120.00" data-img="images/card-image11.jpg">
+                        <div class="card-img-wrap">
+                            <img src="images/card-image11.jpg" alt="Rolltop Waterproof Commuter Backpack">
+                            <span class="card-tag tag-hot">HOT</span>
+                            <button class="wishlist-btn" title="Save to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                            <button class="quick-view-btn"><i class="fa-solid fa-eye"></i> Quick View</button>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-category">Urban Backpacks</span>
+                            <h3 class="card-title">Rolltop Waterproof Commuter Backpack</h3>
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> <span>(5.0)</span></div>
+                            <div class="card-footer-flex flex justify-between">
+                                <div class="price-box">
+                                    <span class="price-val">$120.00</span>
+                                </div>
+                                <button class="add-to-cart-btn" title="Add to Bag"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 12 (Men / Outerwear / Casual / Sale) -->
+                    <div class="product-card" data-id="12" data-category="men sale" data-title="Military Utility Cotton Overshirt" data-price="79.00" data-orig-price="110.00" data-img="images/card-image12.jpg">
+                        <div class="card-img-wrap">
+                            <img src="images/card-image12.jpg" alt="Military Utility Cotton Overshirt">
+                            <span class="card-tag tag-sale">SALE -28%</span>
+                            <button class="wishlist-btn" title="Save to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                            <button class="quick-view-btn"><i class="fa-solid fa-eye"></i> Quick View</button>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-category">Men's Casual Wear</span>
+                            <h3 class="card-title">Military Utility Cotton Overshirt</h3>
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i> <span>(4.8)</span></div>
+                            <div class="card-footer-flex flex justify-between">
+                                <div class="price-box">
+                                    <del>$110.00</del>
+                                    <span class="price-val">$79.00</span>
+                                </div>
+                                <button class="add-to-cart-btn" title="Add to Bag"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Compact Mid-Page Promo Banner -->
+        <section class="section promo-strip-section" id="sale">
+            <div class="container">
+                <div class="promo-strip flex justify-between wrap">
+                    <div class="promo-left">
+                        <span class="pill-red">FLASH SALE &bull; LIMITED TIME</span>
+                        <h2>Up to 30% Off Luxury Bags & Apparel</h2>
+                        <p>Enjoy seasonal reductions on all signature silhouettes. Discount automatically calculated at checkout.</p>
+                    </div>
+                    <div class="promo-right flex">
+                        <div class="countdown-timer flex" id="countdown">
+                            <div class="time-box"><span id="days">03</span><small>Days</small></div>
+                            <div class="time-box"><span id="hours">12</span><small>Hours</small></div>
+                            <div class="time-box"><span id="minutes">48</span><small>Mins</small></div>
+                            <div class="time-box"><span id="seconds">15</span><small>Secs</small></div>
+                        </div>
+                        <a href="#shop" class="btn btn-primary"><i class="fa-solid fa-bag-shopping"></i> Shop Sale</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modern SaaS Value Props Strip -->
+        <section class="section-sm features-strip">
+            <div class="container grid-4-cols">
+                <div class="feature-item flex">
+                    <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    <div class="feature-text">
+                        <h4>Free Express Shipping</h4>
+                        <p>Orders over $99 qualify for 2-day delivery</p>
+                    </div>
+                </div>
+                <div class="feature-item flex">
+                    <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="feature-text">
+                        <h4>Verified Authentic</h4>
+                        <p>100% genuine artisan craftsmanship</p>
+                    </div>
+                </div>
+                <div class="feature-item flex">
+                    <div class="feature-icon"><i class="fa-solid fa-rotate-left"></i></div>
+                    <div class="feature-text">
+                        <h4>30-Day Easy Returns</h4>
+                        <p>Hassle-free exchanges and instant refunds</p>
+                    </div>
+                </div>
+                <div class="feature-item flex">
+                    <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+                    <div class="feature-text">
+                        <h4>24/7 Concierge</h4>
+                        <p>Dedicated luxury stylists ready to assist</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journal / Editorial Section -->
+        <section class="section blog-section" id="blog">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">FLEXORA JOURNAL</span>
+                    <h2>Style Editorial</h2>
+                    <p class="section-subtitle">Runway highlights, master craft stories, and wardrobe curation</p>
+                </div>
+                <div class="blog-grid">
+                    <article class="blog-card">
+                        <div class="blog-img"><img src="images/news-image1.jpg" alt="Summer Trends"></div>
+                        <div class="blog-info">
+                            <span class="blog-meta"><i class="fa-regular fa-clock"></i> 4 min read &bull; Trends</span>
+                            <h3>The Key Handbag Silhouettes That Will Dominate 2026</h3>
+                            <p>From structured micro-totes to relaxed hobo slings, explore what our design directors recommend.</p>
+                            <a href="#shop" class="blog-read-more">Read Story <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                    <article class="blog-card">
+                        <div class="blog-img"><img src="images/news-image2.jpg" alt="Italian Leather"></div>
+                        <div class="blog-info">
+                            <span class="blog-meta"><i class="fa-regular fa-clock"></i> 6 min read &bull; Craft</span>
+                            <h3>Inside the Tuscan Workshop: Sustainable Tanning</h3>
+                            <p>How traditional vegetable-tanning creates a patina that grows richer with every single journey.</p>
+                            <a href="#shop" class="blog-read-more">Read Story <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                    <article class="blog-card">
+                        <div class="blog-img"><img src="images/news-image3.jpg" alt="Capsule Wardrobe"></div>
+                        <div class="blog-info">
+                            <span class="blog-meta"><i class="fa-regular fa-clock"></i> 5 min read &bull; Guide</span>
+                            <h3>Building the 10-Piece Minimalist Outerwear Capsule</h3>
+                            <p>Simplify your everyday dressing with versatile pieces engineered to layer seamlessly from desk to dinner.</p>
+                            <a href="#shop" class="blog-read-more">Read Story <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="section newsletter-section" id="newsletter">
+            <div class="container newsletter-box flex justify-between wrap">
+                <div class="newsletter-left">
+                    <h2>Join the FLEXORA Inner Circle</h2>
+                    <p>Subscribe to receive private preview access, VIP drops, and an instant <strong>30% discount voucher</strong>.</p>
+                </div>
+                <div class="newsletter-right">
+                    <form class="newsletter-form flex" id="newsletter-form">
+                        <input type="email" id="newsletter-email" placeholder="Enter your work or personal email..." required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                    <div class="social-links-row flex">
+                        <span>Follow Us:</span>
+                        <a href="https://instagram.com" target="_blank" class="social-circle"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://twitter.com" target="_blank" class="social-circle"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="https://facebook.com" target="_blank" class="social-circle"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://linkedin.com" target="_blank" class="social-circle"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col brand-col">
+                <a href="#home" class="logo">FLEX<span>ORA.</span></a>
+                <p class="brand-desc">Modern luxury fashion platform showcasing automated server orchestration, zero-downtime deployments, and real-time telemetry monitoring.</p>
+                <div class="status-indicator-footer flex">
+                    <span class="pulse-green"></span>
+                    <span>All Cloud Services Operational</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-heading">Collections</h4>
+                <ul class="footer-links">
+                    <li><a href="#shop">Women's Handbags</a></li>
+                    <li><a href="#shop">Men's Footwear</a></li>
+                    <li><a href="#shop">Kids Outerwear</a></li>
+                    <li><a href="#shop">Travel Accessories</a></li>
+                    <li><a href="#sale">Flash Sale Vault</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-heading">Customer Care</h4>
+                <ul class="footer-links">
+                    <li><a href="#" id="footer-cart-link">Shopping Bag</a></li>
+                    <li><a href="#" id="footer-wishlist-link">Saved Wishlist</a></li>
+                    <li><a href="#">Order Tracking</a></li>
+                    <li><a href="#">30-Day Returns</a></li>
+                    <li><a href="#">Terms & Privacy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-heading">Headquarters</h4>
+                <p class="contact-line"><i class="fa-solid fa-location-dot"></i> Luxury Pavilion, Level 5, Tech Park</p>
+                <p class="contact-line"><i class="fa-solid fa-phone"></i> +91 987 654 3210</p>
+                <p class="contact-line"><i class="fa-solid fa-envelope"></i> gautam.kumar@devops.cloud</p>
+            </div>
+        </div>
+
+        <!-- DevOps Cloud Telemetry Bar -->
+        <div class="devops-telemetry-bar">
+            <div class="container flex justify-between wrap">
+                <div class="telemetry-info flex">
+                    <span class="pulse-green"></span>
+                    <span><strong>AWS Infrastructure:</strong> EC2 (ap-southeast-2) &bull; Nginx &bull; Automated via Terraform & Ansible</span>
+                </div>
+                <div class="telemetry-student">
+                    <strong>INT333 DevOps Project:</strong> Gautam Kumar (Reg: 12307749) &bull; Monitored 24/7 by Nagios Core
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container flex justify-between wrap">
+                <p>&copy; 2026 FLEX<span>ORA</span> Platform. All rights reserved.</p>
+                <p class="made-with">Crafted with precision by Gautam Kumar</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-in Shopping Cart Drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header flex justify-between">
+            <h3><i class="fa-solid fa-bag-shopping"></i> Shopping Bag (<span id="cart-count">0</span>)</h3>
+            <button class="cart-close" id="cart-close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Dynamic items rendered by script.js -->
+        </div>
+        <div class="cart-footer" id="cart-footer">
+            <div class="cart-summary-line flex justify-between">
+                <span>Subtotal</span>
+                <span id="cart-subtotal" class="price-val">$0.00</span>
+            </div>
+            <div class="cart-summary-line flex justify-between">
+                <span>Shipping</span>
+                <span id="cart-shipping" class="free-text">FREE</span>
+            </div>
+            <div class="cart-summary-line flex justify-between total-line">
+                <span>Total</span>
+                <span id="cart-total" class="price-val total-val">$0.00</span>
+            </div>
+            <button class="btn btn-primary btn-block" id="checkout-btn">
+                <i class="fa-solid fa-lock"></i> Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Slide-in Wishlist Drawer -->
+    <div class="cart-overlay" id="wishlist-overlay"></div>
+    <div class="cart-drawer" id="wishlist-drawer">
+        <div class="cart-header flex justify-between">
+            <h3><i class="fa-solid fa-heart" style="color: var(--primary);"></i> My Wishlist (<span id="wishlist-count-header">0</span>)</h3>
+            <button class="cart-close" id="wishlist-close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="wishlist-items">
+            <!-- Dynamic items rendered by script.js -->
+        </div>
+        <div class="cart-footer" id="wishlist-footer">
+            <button class="btn btn-primary btn-block" id="move-all-to-cart-btn">
+                <i class="fa-solid fa-bag-shopping"></i> Move All to Bag
+            </button>
+        </div>
+    </div>
+    <div class="modal-overlay" id="quick-view-modal">
+        <div class="modal-content quick-view-box">
+            <button class="modal-close" id="quick-view-close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="quick-view-grid flex wrap">
+                <div class="qv-img-box">
+                    <img id="qv-img" src="" alt="Product Preview">
+                </div>
+                <div class="qv-details">
+                    <span class="qv-tag" id="qv-category">LUXURY COLLECTION</span>
+                    <h2 id="qv-title">Product Title</h2>
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> <span>(4.9 Rating)</span></div>
+                    <div class="qv-price-wrap">
+                        <span id="qv-price" class="amount">$0.00</span>
+                    </div>
+                    <p class="qv-desc">Artisan-crafted with premium vegetable-tanned materials, reinforced stitching, and custom hardware. Designed for maximum elegance and longevity.</p>
+                    <div class="qv-options">
+                        <label>Colorway:</label>
+                        <div class="color-options flex">
+                            <button class="color-dot color-black active" data-color="Noir Black" title="Noir Black"></button>
+                            <button class="color-dot color-tan" data-color="Caramel Tan" title="Caramel Tan"></button>
+                            <button class="color-dot color-burgundy" data-color="Rich Burgundy" title="Rich Burgundy"></button>
+                        </div>
+                    </div>
+                    <div class="qv-actions flex">
+                        <div class="quantity-control flex">
+                            <button id="qv-qty-minus">-</button>
+                            <span id="qv-qty">1</span>
+                            <button id="qv-qty-plus">+</button>
+                        </div>
+                        <button class="btn btn-primary" id="qv-add-to-cart"><i class="fa-solid fa-cart-plus"></i> Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-content checkout-box">
+            <button class="modal-close" id="checkout-close"><i class="fa-solid fa-xmark"></i></button>
+            <div id="checkout-form-view">
+                <h2><i class="fa-solid fa-shield-halved"></i> Fast & Secure Checkout</h2>
+                <p class="checkout-sub">Enter shipping information to complete your order</p>
+                <form id="checkout-form">
+                    <div class="form-row flex">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="cust-name" placeholder="Gautam Kumar" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="cust-email" placeholder="gautam@flexora.cloud" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Address</label>
+                        <input type="text" id="cust-address" placeholder="104 Skyline Tower, Cyber City" required>
+                    </div>
+                    <div class="form-row flex">
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" id="cust-city" placeholder="Mumbai / Delhi" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Postal Code</label>
+                            <input type="text" id="cust-zip" placeholder="110001" required>
+                        </div>
+                    </div>
+                    <div class="payment-methods">
+                        <label>Select Payment Option:</label>
+                        <div class="payment-options flex">
+                            <label class="pay-radio active"><input type="radio" name="pay" value="cod" checked> Cash on Delivery</label>
+                            <label class="pay-radio"><input type="radio" name="pay" value="card"> Credit / Debit Card</label>
+                            <label class="pay-radio"><input type="radio" name="pay" value="upi"> UPI / Net Banking</label>
+                        </div>
+                    </div>
+                    <div class="checkout-total-banner flex justify-between">
+                        <span>Grand Total:</span>
+                        <strong id="checkout-total-display">$0.00</strong>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-check"></i> Complete Purchase</button>
+                </form>
+            </div>
+            <div id="checkout-success-view" class="checkout-success" style="display: none;">
+                <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <h2>Order Successfully Placed!</h2>
+                <p>Thank you for shopping with <strong>FLEXORA</strong>!</p>
+                <div class="order-id-badge">Order ID: <strong id="order-id-val">#FLX-98214</strong></div>
+                <p class="success-info">Your tracking link has been emailed. Estimated delivery: 2 business days.</p>
+                <button class="btn btn-primary" id="success-done-btn">Continue Exploring</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Logic -->
+    <script src="script.js?v=7.0"></script>
+</body>
+</html>

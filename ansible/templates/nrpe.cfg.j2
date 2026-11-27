@@ -1,0 +1,25 @@
+# Nagios Remote Plugin Executor (NRPE) Configuration
+# Managed by Ansible for Gautam Kumar - INT333 Project
+
+log_facility=daemon
+pid_file=/var/run/nagios/nrpe.pid
+server_port=5666
+nrpe_user=nagios
+nrpe_group=nagios
+
+# Allowed hosts: Controller IP + Localhost
+allowed_hosts=127.0.0.1,::1,{{ controller_ip }}{% if hostvars['controller_node'] is defined and hostvars['controller_node']['private_ip'] is defined %},{{ hostvars['controller_node']['private_ip'] }}{% endif %}{% if hostvars['controller_node'] is defined and hostvars['controller_node']['ansible_host'] is defined %},{{ hostvars['controller_node']['ansible_host'] }}{% endif %}
+
+dont_blame_nrpe=0
+allow_bash_command_substitution=0
+debug=0
+command_timeout=60
+connection_timeout=300
+
+# Monitoring Command Definitions
+command[check_users]=/usr/lib/nagios/plugins/check_users -w 5 -c 10
+command[check_load]=/usr/lib/nagios/plugins/check_load -r -w 5.0,4.0,3.0 -c 10.0,8.0,6.0
+command[check_disk]=/usr/lib/nagios/plugins/check_disk -w 20% -c 10% -p /
+command[check_mem]=/usr/lib/nagios/plugins/check_mem.sh -w 85 -c 95
+command[check_nginx]=/usr/lib/nagios/plugins/check_procs -c 1: -C nginx
+command[check_total_procs]=/usr/lib/nagios/plugins/check_procs -w 250 -c 400
