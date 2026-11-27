@@ -64,27 +64,27 @@ flowchart TB
             direction LR
 
             subgraph Controller["🎛️ Controller Node (Ubuntu 22.04 | t3.small)"]
-                AN[Ansible Control Node\nDynamic Inventory Synthesis]
-                NAG[Nagios Core 4 Engine\nApache2 CGI Web Portal]
+                AN["Ansible Control Node<br/>Dynamic Inventory Synthesis"]
+                NAG["Nagios Core 4 Engine<br/>Apache2 CGI Web Portal"]
             end
 
             subgraph WebNode["🌐 Production Web Node (Ubuntu 22.04 | t3.micro)"]
-                NGINX[Nginx High-Performance Web Server\nGlassmorphism UI Site]
-                NRPE[NRPE Daemon (Port 5666)\nCustom Memory Plugin check_mem]
+                NGINX["Nginx Web Server<br/>Glassmorphism UI Site"]
+                NRPE["NRPE Daemon (Port 5666)<br/>Custom Memory Plugin check_mem"]
             end
         end
 
-        IGW[Internet Gateway] --- Subnet
+        IGW["Internet Gateway"] --- Subnet
     end
 
     %% Network & Traffic Flows
-    DevOps[👨‍💻 DevOps Engineer / CI Runner] -->|Terraform Apply| AWS
-    AN -->|SSH :22 Automated Playbooks| WebNode
-    NAG -->|HTTP :80 Health Check| NGINX
-    NAG -->|NRPE :5666 CPU/RAM/Disk/Proc Checks| NRPE
+    DevOps["👨‍💻 DevOps Engineer / CI Runner"] -->|"Terraform Apply"| AWS
+    AN -->|"SSH: 22 Automated Playbooks"| WebNode
+    NAG -->|"HTTP: 80 Health Check"| NGINX
+    NAG -->|"NRPE: 5666 Service Checks"| NRPE
 
-    NagiosAdmin[🛡️ System Administrator] -->|Web Browser :80/nagios4/| NAG
-    EndUser[👥 Public Web Visitors] -->|Web Browser :80| NGINX
+    NagiosAdmin["🛡️ System Administrator"] -->|"Web Browser :80/nagios4/"| NAG
+    EndUser["👥 Public Web Visitors"] -->|"Web Browser :80"| NGINX
 
     classDef awsBox fill:#232F3E,stroke:#FF9900,stroke-width:2px,color:#fff;
     classDef nodeBox fill:#1E293B,stroke:#38BDF8,stroke-width:2px,color:#fff;
@@ -132,7 +132,7 @@ sequenceDiagram
     Note over Web,Nag: Stage 3: Continuous Real-Time Telemetry
     loop Every 60 Seconds Active Check Cycle
         Nag->>Web: HTTP GET Request (Port 80)
-        Web-->>Nag: 200 OK (Response Latency < 0.05s)
+        Web-->>Nag: 200 OK (Response Latency under 0.05s)
         Nag->>Web: check_nrpe -H WebServer -c check_cpu
         Web-->>Nag: CPU Load OK
         Nag->>Web: check_nrpe -H WebServer -c check_mem
@@ -144,8 +144,8 @@ sequenceDiagram
     Note over Admin,Web: Stage 4: Chaos Injection & Anomaly Detection
     Admin->>Web: Simulate Crash (systemctl stop nginx)
     Nag->>Web: HTTP Health Check
-    Web--xNag: Connection Refused (Port 80 Down)
-    Nag->>Admin: 🚨 TRIGGER CRITICAL ALERT: HTTP Critical
+    Web-->>Nag: Connection Refused (Port 80 Down)
+    Nag->>Admin: TRIGGER CRITICAL ALERT (HTTP Critical)
 ```
 
 </div>
